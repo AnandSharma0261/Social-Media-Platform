@@ -1,0 +1,35 @@
+<nav class="modern-navbar">
+  <div class="navbar-container">
+    <div class="navbar-brand">
+      <span class="brand-icon">🌟</span>
+      <span class="brand-text">Social Media Platform</span>
+    </div>
+    
+    <div class="navbar-menu">
+      <a routerLink="/" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-text">Home</span>
+      </a>
+      
+      <a routerLink="/Post" class="nav-link" routerLinkActive="active">
+        <span class="nav-icon">📝</span>
+        <span class="nav-text">My Posts</span>
+      </a>
+      
+      <a routerLink="/feed" class="nav-link" routerLinkActive="active">
+        <span class="nav-icon">📰</span>
+        <span class="nav-text">Feed</span>
+      </a>
+      
+      <a routerLink="/engagement" class="nav-link" routerLinkActive="active">
+        <span class="nav-icon">📊</span>
+        <span class="nav-text">Engagement</span>
+      </a>
+    </div>
+    
+    <div class="navbar-user">
+      <app-select-user></app-select-user>
+    </div>
+  </div>
+</nav>
+

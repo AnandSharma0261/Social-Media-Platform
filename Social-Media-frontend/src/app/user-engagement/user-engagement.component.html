@@ -1,0 +1,70 @@
+<div class="user-engagement-container">
+  <h2 class="page-title">👥 User Engagement Scores</h2>
+  
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading engagement scores...</p>
+  </div>
+  
+  <div *ngIf="error" class="error-message">
+    <i class="error-icon">⚠️</i>
+    <p>{{ error }}</p>
+    <button (click)="loadUserEngagements()" class="retry-btn">Try Again</button>
+  </div>
+  
+  <div *ngIf="!loading && !error" class="engagement-grid">
+    <div *ngFor="let user of userEngagements; let i = index" 
+         class="engagement-card" 
+         [class.top-user]="i < 3">
+      
+      <div class="rank-badge" *ngIf="i < 3">
+        <span class="rank-number">{{ i + 1 }}</span>
+        <span class="rank-icon">{{ i === 0 ? '🥇' : i === 1 ? '🥈' : '🥉' }}</span>
+      </div>
+      
+      <div class="user-info">
+        <h3 class="user-name">{{ user.userName }}</h3>
+        <div class="engagement-score">
+          <span class="score-label">Engagement Score</span>
+          <span class="score-value">{{ user.engagementScore }}</span>
+        </div>
+      </div>
+      
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-icon">📝</div>
+          <div class="stat-content">
+            <span class="stat-value">{{ user.postsCount }}</span>
+            <span class="stat-label">Posts</span>
+          </div>
+        </div>
+        
+        <div class="stat-item">
+          <div class="stat-icon">👍</div>
+          <div class="stat-content">
+            <span class="stat-value">{{ user.likesCount }}</span>
+            <span class="stat-label">Likes</span>
+          </div>
+        </div>
+        
+        <div class="stat-item">
+          <div class="stat-icon">💬</div>
+          <div class="stat-content">
+            <span class="stat-value">{{ user.commentsCount }}</span>
+            <span class="stat-label">Comments</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="calculation-info">
+        <small>Calculation: ({{ user.postsCount }} × 5) + ({{ user.likesCount }} × 2) + ({{ user.commentsCount }} × 3)</small>
+      </div>
+    </div>
+  </div>
+  
+  <div *ngIf="!loading && !error && userEngagements.length === 0" class="no-data">
+    <div class="no-data-icon">📊</div>
+    <h3>No engagement data available</h3>
+    <p>Start creating posts, likes, and comments to see engagement scores!</p>
+  </div>
+</div>

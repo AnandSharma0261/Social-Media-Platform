@@ -1,0 +1,154 @@
+<div class="home-container">
+  <div class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span class="title-icon">🌟</span>
+        Welcome to Social Media Platform
+      </h1>
+      <p class="hero-subtitle">
+        Connect, Share, and Engage with your community through our modern social platform
+      </p>
+    </div>
+    
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-number">{{ totalUsers }}</div>
+        <div class="stat-label">Active Users</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">📝</div>
+        <div class="stat-number">{{ totalPosts }}</div>
+        <div class="stat-label">Total Posts</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">💬</div>
+        <div class="stat-number">{{ totalComments }}</div>
+        <div class="stat-label">Comments</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">👍</div>
+        <div class="stat-number">{{ totalLikes }}</div>
+        <div class="stat-label">Likes</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="features-section">
+    <h2 class="section-title">Explore Our Features</h2>
+    
+    <div class="features-grid">
+      <div class="feature-card" routerLink="/Post">
+        <div class="feature-icon">📝</div>
+        <h3 class="feature-title">Manage Posts</h3>
+        <p class="feature-description">
+          Create, edit, and delete your posts with advanced content moderation to ensure appropriate content.
+        </p>
+        <div class="feature-highlight">
+          <span class="highlight-icon">✨</span>
+          Content Moderation Enabled
+        </div>
+      </div>
+      
+      <div class="feature-card" routerLink="/feed">
+        <div class="feature-icon">📰</div>
+        <h3 class="feature-title">Social Feed</h3>
+        <p class="feature-description">
+          Browse through all posts, like content from other users, and engage with comments in real-time.
+        </p>
+        <div class="feature-highlight">
+          <span class="highlight-icon">⚡</span>
+          Real-time Interactions
+        </div>
+      </div>
+      
+      <div class="feature-card" routerLink="/engagement">
+        <div class="feature-icon">📊</div>
+        <h3 class="feature-title">Engagement Analytics</h3>
+        <p class="feature-description">
+          View detailed engagement scores based on posts, likes, and comments with leaderboard rankings.
+        </p>
+        <div class="feature-highlight">
+          <span class="highlight-icon">🏆</span>
+          Smart Scoring System
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="engagement-preview" *ngIf="topUsers.length > 0">
+    <h2 class="section-title">🏆 Top Engaged Users</h2>
+    
+    <div class="top-users-grid">
+      <div *ngFor="let user of topUsers; let i = index" 
+           class="top-user-card" 
+           [class.first-place]="i === 0"
+           [class.second-place]="i === 1"
+           [class.third-place]="i === 2">
+        
+        <div class="user-rank">
+          <span class="rank-number">{{ i + 1 }}</span>
+          <span class="rank-medal">{{ i === 0 ? '🥇' : i === 1 ? '🥈' : '🥉' }}</span>
+        </div>
+        
+        <div class="user-info">
+          <h4 class="user-name">{{ user.userName }}</h4>
+          <div class="user-score">{{ user.engagementScore }} pts</div>
+        </div>
+        
+        <div class="user-breakdown">
+          <span class="breakdown-item">📝 {{ user.postsCount }}</span>
+          <span class="breakdown-item">👍 {{ user.likesCount }}</span>
+          <span class="breakdown-item">💬 {{ user.commentsCount }}</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="view-all-btn-container">
+      <button routerLink="/engagement" class="view-all-btn">
+        <span class="btn-icon">📊</span>
+        <span class="btn-text">View All Engagement Scores</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <h2 class="section-title">Quick Actions</h2>
+    
+    <div class="actions-grid">
+      <button class="action-btn primary" routerLink="/Post">
+        <span class="action-icon">✍️</span>
+        <span class="action-text">Create New Post</span>
+      </button>
+      
+      <button class="action-btn secondary" routerLink="/feed">
+        <span class="action-icon">👀</span>
+        <span class="action-text">Browse Feed</span>
+      </button>
+      
+      <button class="action-btn tertiary" routerLink="/engagement">
+        <span class="action-icon">📈</span>
+        <span class="action-text">Check Rankings</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="content-policy">
+    <div class="policy-card">
+      <div class="policy-icon">🛡️</div>
+      <div class="policy-content">
+        <h3 class="policy-title">Content Moderation Policy</h3>
+        <p class="policy-description">
+          Our platform automatically monitors content for inappropriate language to maintain a safe and friendly environment for all users.
+        </p>
+        <div class="banned-words-preview">
+          <strong>Monitored content includes:</strong> Technical jargon, inappropriate coding terms, and unprofessional language.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

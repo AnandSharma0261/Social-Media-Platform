@@ -1,0 +1,90 @@
+<div class="post-management-container">
+  <h1 class="page-title">📝 Manage Your Posts</h1>
+  
+  <div class="create-post-section">
+    <h2 class="section-title">Create New Post</h2>
+    <div class="post-form">
+      <textarea 
+        [(ngModel)]="newPost.content" 
+        placeholder="What's on your mind? Share your thoughts..." 
+        rows="4" 
+        class="post-textarea"
+        [class.error]="contentError">
+      </textarea>
+      
+      <div *ngIf="contentError" class="error-message">
+        <i class="error-icon">⚠️</i>
+        <span>{{ contentError }}</span>
+      </div>
+      
+      <div class="form-actions">
+        <button 
+          (click)="addPost()" 
+          class="create-btn"
+          [disabled]="!newPost.content.trim() || isSubmitting">
+          <span *ngIf="isSubmitting" class="loading-icon">⏳</span>
+          <span *ngIf="!isSubmitting" class="btn-icon">➕</span>
+          <span class="btn-text">{{ isSubmitting ? 'Creating...' : 'Create Post' }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="editPost" class="edit-post-section">
+    <h2 class="section-title">Edit Post</h2>
+    <div class="post-form">
+      <textarea 
+        [(ngModel)]="editPost.content" 
+        rows="4" 
+        class="post-textarea">
+      </textarea>
+      
+      <div class="form-actions">
+        <button (click)="updatePost()" class="update-btn">
+          <span class="btn-icon">✏️</span>
+          <span class="btn-text">Update Post</span>
+        </button>
+        <button (click)="clearEditPost()" class="cancel-btn">
+          <span class="btn-icon">❌</span>
+          <span class="btn-text">Cancel</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="posts-section">
+    <h2 class="section-title">Your Posts ({{ posts.length }})</h2>
+    
+    <div *ngIf="posts.length === 0" class="no-posts">
+      <div class="no-posts-icon">📝</div>
+      <h3>No posts yet!</h3>
+      <p>Create your first post to get started.</p>
+    </div>
+
+    <div class="posts-grid">
+      <div *ngFor="let post of posts" class="post-card">
+        <div class="post-content">
+          <p class="post-text">{{ post.content }}</p>
+        </div>
+        
+        <div class="post-actions">
+          <button (click)="setEditPost(post)" class="edit-btn">
+            <span class="btn-icon">✏️</span>
+            <span class="btn-text">Edit</span>
+          </button>
+          
+          <button (click)="deletePost(post.postID)" class="delete-btn">
+            <span class="btn-icon">🗑️</span>
+            <span class="btn-text">Delete</span>
+          </button>
+        </div>
+        
+        <div class="post-meta">
+          <span class="post-id">Post #{{ post.postID }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  

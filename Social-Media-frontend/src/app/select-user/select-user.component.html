@@ -1,0 +1,52 @@
+<div class="compact-user-manager">
+  <!-- Header -->
+  <div class="header">
+    <h3>👥 User Management</h3>
+  </div>
+
+  <!-- Create User (Compact) -->
+  <div class="create-section">
+    <div class="create-form">
+      <mat-form-field appearance="outline" class="username-input">
+        <mat-label>New Username</mat-label>
+        <input matInput 
+               [(ngModel)]="newUserName" 
+               placeholder="Enter name"
+               (keyup.enter)="createUser()">
+      </mat-form-field>
+      <button mat-mini-fab 
+              color="primary" 
+              (click)="createUser()"
+              [disabled]="!newUserName || newUserName.trim() === ''"
+              matTooltip="Create User">
+        <mat-icon>add</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Select Users (Compact Grid) -->
+  <div class="users-section" *ngIf="users.length > 0">
+    <h4>Select User:</h4>
+    <div class="users-compact-grid">
+      <div *ngFor="let user of users" 
+           class="user-chip"
+           [class.selected]="selectedUser?.userID === user.userID"
+           (click)="onSelectUser(user)">
+        <div class="chip-avatar">{{ user.userName.charAt(0).toUpperCase() }}</div>
+        <span class="chip-name">{{ user.userName }}</span>
+        <mat-icon class="check-icon" *ngIf="selectedUser?.userID === user.userID">check</mat-icon>
+      </div>
+    </div>
+  </div>
+
+  <!-- Selected User (Compact) -->
+  <div class="selected-compact" *ngIf="selectedUser">
+    <div class="selected-info">
+      <div class="selected-avatar">{{ selectedUser.userName.charAt(0).toUpperCase() }}</div>
+      <div class="selected-text">
+        <strong>{{ selectedUser.userName }}</strong> (ID: #{{ selectedUser.userID }})
+      </div>
+    </div>
+  </div>
+</div>
+  

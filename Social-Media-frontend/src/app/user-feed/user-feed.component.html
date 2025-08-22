@@ -1,0 +1,126 @@
+<div class="user-feed-container">
+  <div class="header">
+    <h2 class="page-title">🌟 Social Media Feed</h2>
+    
+    <div class="user-selector">
+      <label for="userSelect">Acting as:</label>
+      <select id="userSelect" (change)="onUserChange($event)" class="user-select">
+        <option *ngFor="let user of users" [value]="user.userID" 
+                [selected]="selectedUser?.userID === user.userID">
+          {{ user.userName }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading feed...</p>
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    <i class="error-icon">⚠️</i>
+    <p>{{ error }}</p>
+    <button (click)="loadFeed()" class="retry-btn">Try Again</button>
+  </div>
+
+  <div *ngIf="!loading && !error" class="feed-content">
+    <div *ngFor="let item of feedItems" class="feed-item">
+      <div class="post-header">
+        <div class="user-avatar">{{ item.userName.charAt(0).toUpperCase() }}</div>
+        <div class="user-info">
+          <h3 class="user-name">{{ item.userName }}</h3>
+          <span class="post-time">{{ item.createdAt | date:'medium' }}</span>
+        </div>
+        <div *ngIf="isUserPost(item.userID)" class="own-post-badge">Your Post</div>
+      </div>
+
+      <div class="post-content">
+        <p>{{ item.content }}</p>
+      </div>
+
+      <div class="post-stats">
+        <div class="stat-item">
+          <span class="stat-icon">👍</span>
+          <span class="stat-count">{{ item.likesCount }}</span>
+          <span class="stat-label">Likes</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon">💬</span>
+          <span class="stat-count">{{ item.commentsCount }}</span>
+          <span class="stat-label">Comments</span>
+        </div>
+      </div>
+
+      <div class="post-actions">
+        <button 
+          (click)="likePost(item.postID)" 
+          class="action-btn like-btn"
+          [class.liked]="hasUserLiked(item.likes)"
+          [disabled]="isUserPost(item.userID)">
+          <span class="btn-icon">👍</span>
+          <span class="btn-text">{{ hasUserLiked(item.likes) ? 'Liked' : 'Like' }}</span>
+        </button>
+      </div>
+
+      <div class="comments-section">
+        <h4 class="comments-title" *ngIf="item.comments.length > 0">
+          Comments ({{ item.comments.length }})
+        </h4>
+        
+        <div *ngFor="let comment of item.comments" class="comment-item">
+          <div class="comment-avatar">{{ comment.userName.charAt(0).toUpperCase() }}</div>
+          <div class="comment-content">
+            <div class="comment-header">
+              <span class="comment-user">{{ comment.userName }}</span>
+              <span class="comment-time">{{ comment.createdAt | date:'short' }}</span>
+            </div>
+            <p class="comment-text">{{ comment.content }}</p>
+          </div>
+        </div>
+
+        <div class="add-comment" *ngIf="!isUserPost(item.userID)">
+          <div class="comment-form">
+            <div class="comment-input-wrapper">
+              <input 
+                type="text" 
+                [(ngModel)]="newComments[item.postID]"
+                placeholder="Write a comment..."
+                class="comment-input"
+                [class.error]="commentErrors[item.postID]"
+                (keyup.enter)="addComment(item.postID)">
+              <button 
+                (click)="addComment(item.postID)"
+                class="send-comment-btn"
+                [disabled]="!newComments[item.postID]?.trim() || submittingComment[item.postID]">
+                <span *ngIf="submittingComment[item.postID]" class="loading-icon">⏳</span>
+                <span *ngIf="!submittingComment[item.postID]" class="send-icon">➤</span>
+              </button>
+            </div>
+            <div *ngIf="commentErrors[item.postID]" class="comment-error">
+              {{ commentErrors[item.postID] }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="likes-section" *ngIf="item.likes.length > 0">
+        <div class="likes-header">
+          <span class="likes-icon">👍</span>
+          <span class="likes-text">Liked by:</span>
+        </div>
+        <div class="likes-list">
+          <span *ngFor="let like of item.likes; let last = last" class="like-user">
+            {{ like.userName }}<span *ngIf="!last">, </span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="feedItems.length === 0" class="no-posts">
+      <div class="no-posts-icon">📝</div>
+      <h3>No posts yet!</h3>
+      <p>Be the first to create a post and start the conversation.</p>
+    </div>
+  </div>
+</div>

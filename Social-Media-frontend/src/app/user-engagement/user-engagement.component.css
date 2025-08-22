@@ -1,0 +1,382 @@
+.user-engagement-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.page-title {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Responsive User Engagement */
+@media (max-width: 768px) {
+  .user-engagement-container {
+    padding: 15px;
+  }
+  
+  .page-title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-engagement-container {
+    padding: 10px;
+  }
+  
+  .page-title {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+  }
+}
+
+.loading, .error-message, .no-data {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.spinner {
+  border: 4px solid #f3f4f6;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-message {
+  color: #e74c3c;
+  background: #fdf2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.error-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.retry-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 10px;
+}
+
+.retry-btn:hover {
+  background: #c0392b;
+}
+
+.engagement-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.engagement-card {
+  background: white;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border: 1px solid #f1f5f9;
+  position: relative;
+  overflow: hidden;
+}
+
+.engagement-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.engagement-card.top-user {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.engagement-card.top-user .user-name {
+  color: white;
+}
+
+.engagement-card.top-user .stat-label {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.rank-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #f8f9fa;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.rank-number {
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: #2c3e50;
+}
+
+.rank-icon {
+  font-size: 1.2rem;
+}
+
+.user-info {
+  margin-bottom: 20px;
+}
+
+.user-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 10px 0;
+  color: #2c3e50;
+}
+
+.engagement-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(102, 126, 234, 0.1);
+  padding: 15px;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+
+.top-user .engagement-score {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.score-label {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-bottom: 5px;
+}
+
+.score-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #667eea;
+}
+
+.top-user .score-value {
+  color: white;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px 10px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  transition: background 0.3s ease;
+}
+
+.top-user .stat-item {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.stat-icon {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 2px;
+}
+
+.top-user .stat-value {
+  color: white;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.calculation-info {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.top-user .calculation-info {
+  border-top-color: rgba(255, 255, 255, 0.3);
+}
+
+.no-data {
+  background: #f8f9fa;
+  border-radius: 16px;
+  padding: 60px 40px;
+  margin: 40px 0;
+}
+
+.no-data-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+.no-data h3 {
+  color: #64748b;
+  margin-bottom: 10px;
+}
+
+.no-data p {
+  color: #94a3b8;
+  font-size: 1.1rem;
+}
+
+/* Comprehensive Responsive Styles for User Engagement */
+@media (max-width: 768px) {
+  .engagement-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .stats-grid {
+    gap: 10px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .stat-item {
+    padding: 15px 10px;
+  }
+  
+  .stat-value {
+    font-size: 1.8rem;
+  }
+  
+  .stat-label {
+    font-size: 0.9rem;
+  }
+  
+  .chart-container {
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .chart-title {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+  }
+  
+  .no-data {
+    padding: 40px 20px;
+    margin: 30px 0;
+  }
+  
+  .no-data-icon {
+    font-size: 3rem;
+  }
+  
+  .no-data h3 {
+    font-size: 1.3rem;
+  }
+  
+  .no-data p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  
+  .stat-item {
+    padding: 12px 8px;
+  }
+  
+  .stat-value {
+    font-size: 1.6rem;
+  }
+  
+  .stat-label {
+    font-size: 0.85rem;
+  }
+  
+  .chart-container {
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+  }
+  
+  .chart-title {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+  }
+  
+  .no-data {
+    padding: 30px 15px;
+    margin: 20px 0;
+  }
+  
+  .no-data-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+  }
+  
+  .no-data h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+  }
+  
+  .no-data p {
+    font-size: 0.95rem;
+  }
+  
+  .loading, .error-message {
+    padding: 30px 15px;
+  }
+  
+  .spinner {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 15px;
+  }
+}
