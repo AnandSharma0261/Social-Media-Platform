@@ -152,3 +152,11 @@ If you run into issues while setting up solution, try the following:
 > Include Snapshots of the Application Running in the README.md file of your Repository and any additional information you would like to share.
 
 > Good Luck! 🚀
+
+<img width="1910" height="2992" alt="screencapture-localhost-4200-2025-08-22-22_09_54" src="https://github.com/user-attachments/assets/bf4aa376-45d7-44df-b28d-105e602f3fa2" />
+<img width="1910" height="1613" alt="screencapture-localhost-4200-Post-2025-08-22-22_10_25" src="https://github.com/user-attachments/assets/23e2c1c0-1df6-4c6f-bb83-cd4ad6e9fd2b" />
+<img width="1910" height="2897" alt="screencapture-localhost-4200-feed-2025-08-22-22_10_45" src="https://github.com/user-attachments/assets/b793673c-c849-44d9-9f14-2045b410d5eb" />
+
+
+
+
